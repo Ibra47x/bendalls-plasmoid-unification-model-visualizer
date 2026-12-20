@@ -7,7 +7,7 @@ The live site is a full browser demo. This repository contains the standalone vi
 
 ![Desktop view of the Plasmoid Unification Model visualizer](docs/media/screenshots/desktop-hero.png)
 
-> **License scope:** MIT covers only the original software that implements this visualizer. It does not license the scientific theories, cited works, scientific claims, or third-party assets described or shown here. See [Scientific attribution](SCIENTIFIC_ATTRIBUTION.md) and [third-party licenses](THIRD_PARTY_LICENSES.md).
+> **License scope:** MIT covers only original software created for this visualizer. It does not license the scientific theories, cited works, scientific claims, or third-party assets described or shown here. See [License scope](LICENSE-SCOPE.md), [scientific attribution](SCIENTIFIC_ATTRIBUTION.md), and [third-party licenses](THIRD_PARTY_LICENSES.md).
 
 ## Visual tour
 
@@ -58,6 +58,7 @@ npm test
 This interface visualizes ideas attributed to Malcolm Bendall and Walter Russell. The scientific content, names, source works, and references remain distinct from the software license and retain their respective authors’ or rights holders’ terms. This repository does not claim ownership of those works or scientific theories.
 
 - [Scientific attribution and scope](SCIENTIFIC_ATTRIBUTION.md)
+- [License scope](LICENSE-SCOPE.md)
 - [Third-party software, font, and image licenses](THIRD_PARTY_LICENSES.md)
 - [MIT license for the original visualizer software](LICENSE)
 
