@@ -11,7 +11,7 @@ The live site is a full browser demo. This repository contains the standalone vi
 
 ## Visual tour
 
-Watch the [24 fps, 1280×720 feature tour](docs/media/gifs/01-visual-tour.gif), then open the [complete screenshot and interaction guide](docs/visual-tour.md). The guide documents the four visualization modes, element inspection, data panels, controls, camera presets, and responsive layout.
+Watch the [25 fps, 1280×720 feature tour](docs/media/gifs/01-visual-tour.gif), then open the [complete screenshot and interaction guide](docs/visual-tour.md). The guide documents the four visualization modes, element inspection, data panels, controls, camera presets, and responsive layout.
 
 ## What the visualizer contains
 
@@ -70,6 +70,7 @@ This interface visualizes ideas attributed to Malcolm Bendall and Walter Russell
 ├── server.js
 ├── package.json
 ├── LICENSE
+├── LICENSE-SCOPE.md
 ├── SCIENTIFIC_ATTRIBUTION.md
 ├── THIRD_PARTY_LICENSES.md
 ├── CONTRIBUTING.md

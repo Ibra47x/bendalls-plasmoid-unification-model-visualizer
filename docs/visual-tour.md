@@ -70,7 +70,7 @@ The narrow layout keeps the model title, toroidal-table descriptor, view control
 
 ## Motion demos
 
-The GIFs are 1280×720, 24 frames per second, and use continuous browser recordings. They demonstrate live scene animation and UI transitions rather than still-image slides. The capture browser used software WebGL, so its FPS readout is specific to that environment and is not a device performance benchmark.
+The GIFs are 1280×720, 25 frames per second, and use continuous browser recordings. They demonstrate live scene animation and UI transitions rather than still-image slides. The capture browser used software WebGL, so its FPS readout is specific to that environment and is not a device performance benchmark.
 
 ### Full visual tour
 
