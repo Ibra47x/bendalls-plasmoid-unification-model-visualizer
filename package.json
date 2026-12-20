@@ -1,0 +1,25 @@
+{
+  "name": "bendalls-plasmoid-unification-model-visualizer",
+  "version": "1.0.0",
+  "description": "Interactive 3D WebGL visualizer for Malcolm Bendall’s Plasmoid Unification Model",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "threejs",
+    "webgl2",
+    "3d",
+    "plasmoid-unification-model",
+    "toroidal-periodic-table",
+    "malcolm-bendall",
+    "walter-russell",
+    "plasmoid",
+    "shaders"
+  ]
+}

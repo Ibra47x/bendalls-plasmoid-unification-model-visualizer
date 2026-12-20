@@ -1,2 +1,83 @@
-# bendalls-plasmoid-unification-model-visualizer
-Open-source interactive 3D visualizer for Malcolm Bendall’s Plasmoid Unification Model
+# Malcolm Bendall’s Plasmoid Unification Model — Visualizer
+
+**Explore the complete interactive visualizer on the live site:**  
+[https://BendallsPUM.replit.app](https://BendallsPUM.replit.app)
+
+The live site is a full browser demo. This repository contains the standalone visualizer source, documentation, tests, and media tour.
+
+![Desktop view of the Plasmoid Unification Model visualizer](docs/media/screenshots/desktop-hero.png)
+
+> **License scope:** MIT covers only the original software that implements this visualizer. It does not license the scientific theories, cited works, scientific claims, or third-party assets described or shown here. See [Scientific attribution](SCIENTIFIC_ATTRIBUTION.md) and [third-party licenses](THIRD_PARTY_LICENSES.md).
+
+## Visual tour
+
+Watch the [24 fps, 1280×720 feature tour](docs/media/gifs/01-visual-tour.gif), then open the [complete screenshot and interaction guide](docs/visual-tour.md). The guide documents the four visualization modes, element inspection, data panels, controls, camera presets, and responsive layout.
+
+## What the visualizer contains
+
+- **Toroidal spiral table:** a 3D periodic-table interpretation with colored valence sectors, octave positions, element tiles, and an orbiting camera.
+- **3-4-5 geometry:** a dedicated harmonic-geometry view and a phase-sweep cutaway control.
+- **Russell wavefield:** a cube, octahedron, counter-winding spirals, and projected landmarks.
+- **Thunderstorm EVO:** a 3D plasmoid visualization with an animated plasma-burst effect.
+- **Element inspection:** focus cards, searchable element data, and model-specific descriptions.
+- **Theorem & Data drawer:** Element & ATV, PUM Theorem, and Engine Specs tabs.
+- **Interactive controls:** orbit and speed controls, camera presets, exposure and scale sliders, octave filters, visibility toggles, pause, and optional 432 Hz audio.
+- **Local runtime assets:** Three.js, fonts, and sky textures are bundled locally. The visualizer does not require a remote API or account.
+
+The screen captures document the model and interface; they are not evidence that the underlying scientific claims have been independently verified.
+
+> **Capture note:** The included desktop media was recorded in a software-WebGL capture browser. Its live FPS readout reflects that capture environment, not a performance benchmark for other devices. Try the live demo on your own hardware.
+
+## Run locally
+
+Requirements: Node.js 18 or newer.
+
+```bash
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000). The app is a standalone static experience served by a small Node.js server; it has no database or install-time dependencies.
+
+Run the server and security regression tests with:
+
+```bash
+npm test
+```
+
+## Controls
+
+- Drag to orbit; scroll or pinch to zoom; right-drag or Shift-drag to pan.
+- Select a table tile or projected landmark to open its focus card; press `Esc` to exit.
+- Use the top controls to toggle audio or open Controls and Theorem & Data.
+- Use the bottom mode buttons to switch among the four 3D views.
+- Use the camera presets, octave filters, and sliders in Controls to change the view.
+- Use the phase slider to sweep the toroidal cutaway, and Plasma Burst to run the animated effect.
+
+## Scientific attribution and licensing
+
+This interface visualizes ideas attributed to Malcolm Bendall and Walter Russell. The scientific content, names, source works, and references remain distinct from the software license and retain their respective authors’ or rights holders’ terms. This repository does not claim ownership of those works or scientific theories.
+
+- [Scientific attribution and scope](SCIENTIFIC_ATTRIBUTION.md)
+- [Third-party software, font, and image licenses](THIRD_PARTY_LICENSES.md)
+- [MIT license for the original visualizer software](LICENSE)
+
+## Repository map
+
+```text
+.
+├── index.html
+├── server.js
+├── package.json
+├── LICENSE
+├── SCIENTIFIC_ATTRIBUTION.md
+├── THIRD_PARTY_LICENSES.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── assets/
+├── docs/
+│   ├── media/
+│   │   ├── gifs/
+│   │   └── screenshots/
+│   └── visual-tour.md
+└── test/
+```
