@@ -86,7 +86,7 @@ Opens the controls, changes live values, and uses camera and orbit settings.
 
 ### Element and data explorer
 
-![Element search, focus, and theorem data tabs](media/gifs/03-element-and-data-explorer.gif)
+![Element search and model data tabs](media/gifs/03-element-and-data-explorer.gif)
 
 Searches and selects a model element, then moves through the Element & ATV, PUM Theorem, and Engine Specs tabs.
 
