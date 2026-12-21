@@ -14,7 +14,7 @@
   <meta name="twitter:title" content="Malcolm Bendall’s Plasmoid Unification Model" />
   <meta name="twitter:description" content="Interactive exploration of Malcolm Bendall’s Plasmoid Unification Model as a toroidal-spiral periodic table, with harmonic geometry and related visualizations." />
   <meta name="twitter:image" content="/og-preview.jpg" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-n39Nm4sl48Nv3SdkaLGFFKueAbXwetGWj7H3pm86NXg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pMS+/+YsraBWPGYkqiZqOYrydwshDM5vaFOz2ERgEsg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>Malcolm Bendall’s Plasmoid Unification Model</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link href="./assets/fonts.css" rel="stylesheet" />
@@ -4269,6 +4269,11 @@
       const q = new THREE.Quaternion();
       badgeGroup.getWorldQuaternion(q);
       const worldNorm = new THREE.Vector3(0, 0, 1).applyQuaternion(q).normalize();
+      // Reuse the existing chrome beacon targets; release the element-only frame target.
+      state.selectedZ = null;
+      beaconTargetPos.copy(worldPos).add(worldNorm.clone().multiplyScalar(0.08));
+      beaconTargetQuat.copy(q);
+      beaconTargetScale.set(0.5, 0.5, 0.5);
 
       const desiredOffset = worldNorm.multiplyScalar(4.2);
       const sp = new THREE.Spherical().setFromVector3(desiredOffset);
@@ -5064,7 +5069,7 @@
       // Continuous ultra-slow HDRI cloud sky drift: ~25x slower than auto-orbit, opposite direction, always alive even when auto-orbit is OFF
       beaconUniforms.uSkyDrift.value = (beaconUniforms.uSkyDrift.value - dt * (0.0045 / (Math.PI * 2)) + 1.0) % 1.0;
       updateBioPods(dt);
-      // Smooth liquid-droplet glide for beaconMesh between elements + live 1.18x focus scale tracking
+      // Smooth liquid-droplet glide for beaconMesh between elements and selected badges
       if (state.selectedZ && state.selectedZ !== 1) {
         const selEntry = elementTileMap.get(state.selectedZ);
         if (selEntry) {
