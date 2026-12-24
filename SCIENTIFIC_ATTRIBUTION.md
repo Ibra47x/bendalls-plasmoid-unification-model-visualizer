@@ -6,6 +6,7 @@ This repository publishes an interactive software visualizer. It does not publis
 
 - **Malcolm Bendall:** the Plasmoid Unification Model, Thunderstorm Generator, and associated toroidal-table and plasmoid concepts referenced in the interface.
 - **Walter Russell:** the cubic wavefield and related ideas attributed in the interface to *The Universal One* and *The Secret of Light*.
+- **Element tables used by the 05 Unified view:** tone numbers from Russell’s *The Universal One* (1926); longest-lived isotope half-lives from [CIAAW](https://ciaaw.org/radioactive-elements.htm). The combined layout and the placement of elements 105–118 are this visualizer’s extrapolation.
 
 The interface also refers to numbered plates and model-specific interpretations. Those references identify the material being represented; they do not transfer copyright or grant a license to reproduce the source works. Rights in the cited works remain with their respective authors or rights holders.
 

@@ -11,7 +11,21 @@ The live site is a full browser demo. This repository contains the standalone vi
 
 ## Visual tour
 
-Watch the [25 fps, 1280×720 feature tour](docs/media/gifs/01-visual-tour.gif), then open the [complete screenshot and interaction guide](docs/visual-tour.md). The guide documents the four visualization modes, element inspection, data panels, controls, camera presets, and responsive layout.
+Watch the [25 fps, 1280×720 feature tour](docs/media/gifs/01-visual-tour.gif), then open the [complete screenshot and interaction guide](docs/visual-tour.md). The guide documents the first four visualization modes, element inspection, data panels, controls, camera presets, and responsive layout.
+
+## 05 Unified: all 118 elements
+
+![Unified 118-element view](docs/media/screenshots/11-unified-118.png)
+
+An exploratory view that combines Bendall's tones with Walter Russell's 1926 octave tables on one toroidal spiral. One loop is one octave, each tone keeps one column and one colour, and in-between elements are shown in turquoise and green.
+
+This is the visualizer's own synthesis, not a model published by either author, and neither model is accepted science. Elements 105–118 appear in neither source: their cards separate measured facts (longest-lived isotopes from [CIAAW](https://ciaaw.org/radioactive-elements.htm)), predictions, and our extrapolated placement. Check card details against primary sources before citing them.
+
+**Search** finds any element by name, symbol or number from any view, and the Scientific Monograph follows your selection.
+
+| Search | Monograph |
+| --- | --- |
+| ![Search](docs/media/screenshots/12-search-any-element.png) | ![Monograph](docs/media/screenshots/13-unified-monograph.png) |
 
 ## What the visualizer contains
 
@@ -25,6 +39,8 @@ Watch the [25 fps, 1280×720 feature tour](docs/media/gifs/01-visual-tour.gif), 
 - **Local runtime assets:** Three.js, fonts, and sky textures are bundled locally. The visualizer does not require a remote API or account.
 
 The screen captures document the model and interface; they are not evidence that the underlying scientific claims have been independently verified.
+
+> The GIF tour predates the 05 Unified view and the new search.
 
 > **Capture note:** The included desktop media was recorded in a software-WebGL capture browser. Its live FPS readout reflects that capture environment, not a performance benchmark for other devices. Try the live demo on your own hardware.
 
@@ -49,7 +65,7 @@ npm test
 - Drag to orbit; scroll or pinch to zoom; right-drag or Shift-drag to pan.
 - Select a table tile or projected landmark to open its focus card; press `Esc` to exit.
 - Use the top controls to toggle audio or open Controls and Theorem & Data.
-- Use the bottom mode buttons to switch among the four 3D views.
+- Use the bottom mode buttons to switch among the five 3D views.
 - Use the camera presets, octave filters, and sliders in Controls to change the view.
 - Use the phase slider to sweep the toroidal cutaway, and Plasma Burst to run the animated effect.
 

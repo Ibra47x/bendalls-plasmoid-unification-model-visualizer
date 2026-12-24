@@ -14,7 +14,7 @@
   <meta name="twitter:title" content="Malcolm Bendall’s Plasmoid Unification Model" />
   <meta name="twitter:description" content="Interactive exploration of Malcolm Bendall’s Plasmoid Unification Model as a toroidal-spiral periodic table, with harmonic geometry and related visualizations." />
   <meta name="twitter:image" content="/og-preview.jpg" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pMS+/+YsraBWPGYkqiZqOYrydwshDM5vaFOz2ERgEsg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-h93fwgbiCCBPAoKLZFL4Gv8MwpNO0TCpq6NJUvtmh2I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>Malcolm Bendall’s Plasmoid Unification Model</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link href="./assets/fonts.css" rel="stylesheet" />
@@ -620,7 +620,7 @@
       margin-top: 3px;
       font-variant-numeric: tabular-nums;
     }
-    .focus-note {
+    .focus-note { max-height: 30vh; overflow-y: auto;
       font-size: 12.5px;
       line-height: 1.55;
       color: var(--ink-soft);
@@ -710,6 +710,38 @@
     .chapter-btn[data-mode="russell"].active  { background: var(--b-lime); color: var(--ink); border-color: transparent; font-weight: 600; }
     .chapter-btn[data-mode="evo"]:active,
     .chapter-btn[data-mode="evo"].active      { background: #F5698E; color: #ffffff; border-color: transparent; font-weight: 600; }
+    .tone-legend {
+      position: fixed; right: 14px; bottom: 72px; z-index: 5; pointer-events: none;
+      display: grid; gap: 3px; padding: 9px 11px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92); font: 600 10px "IBM Plex Mono", monospace; color: var(--ink);
+    }
+    .tone-legend[hidden] { display: none; }
+    .tone-legend span::before {
+      content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px;
+      border-radius: 4px; background: var(--c); vertical-align: -2px;
+    }
+    @media (max-width: 700px) { .tone-legend { font-size: 8.5px; padding: 6px 8px; gap: 1px; right: 8px; } }
+    .search-panel {
+      position: fixed; top: 74px; right: 22px; z-index: 45; width: min(340px, calc(100vw - 28px));
+      padding: 10px; border-radius: 18px; background: #ffffff; border: 1.5px solid rgba(91, 187, 255, 0.5);
+    }
+    .search-panel[hidden] { display: none; }
+    .search-panel .search-input { font-size: 16px; }
+    .search-list { display: grid; gap: 5px; margin-top: 6px; font-size: 11px; max-height: 46vh; overflow-y: auto; }
+    .search-list:empty { display: none; }
+    .search-hit { display: grid; grid-template-columns: 32px 1fr auto; gap: 8px; align-items: center; text-align: left; }
+    .search-hit small { opacity: 0.7; }
+    .el-links { display: grid; gap: 8px; }
+    .el-nav { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 6px; }
+    .el-nav button:disabled, #octaveBtns .chip:disabled { opacity: 0.4; }
+    .el-models { font-size: 12px; line-height: 1.55; }
+    .focus-action[hidden], #elColumnLabel[hidden] { display: none; }
+    @media (max-width: 640px) { .search-panel { top: 92px; right: 14px; } }
+    @media (min-width: 701px) and (max-width: 1100px) {
+      .dock .chapter-btn { padding-left: 7px; padding-right: 7px; font-size: 9.5px; letter-spacing: 0; }
+    }
+    .chapter-btn[data-mode="unified"]:active,
+    .chapter-btn[data-mode="unified"].active  { background: #6F6BFF; color: #ffffff; border-color: transparent; font-weight: 600; }
 
     /* Plasma Burst Primary CTA: Tangerine at rest → Coral Watermelon on press */
     .burst-btn:active { background: var(--b-coral); color: #ffffff; }
@@ -1092,10 +1124,18 @@
     <div class="focus-note" id="fcNote"></div>
     <div class="focus-foot">
       <span>Click sky or press Esc to resume</span>
-      <button class="focus-action" id="fcOpenMath">Full ATV Data</button>
+      <button class="focus-action" id="fcOpenMath">Open Monograph</button>
     </div>
   </div>
   <div id="tooltip"></div>
+  <div class="search-panel" id="searchPanel" role="search" hidden>
+    <input type="search" class="search-input" id="gSearch" aria-label="Search all elements" placeholder="Any element: gold, Au or 79" autocomplete="off" autocorrect="off" spellcheck="false" />
+    <div class="search-list" id="gHits"></div>
+  </div>
+  <div class="tone-legend" id="toneLegend" aria-label="Element colour key" hidden>
+    <b>Element colours</b>
+    <span style="--c:#FF9BD2">0 Inert</span><span style="--c:#641F91">−1</span><span style="--c:#6F6BFF">−2</span><span style="--c:#5BBBFF">−3</span><span style="--c:#33DFD0">−3 mid-tones</span><span style="--c:#E5F064">±4 Crest</span><span style="--c:#6FDD5B">+3 mid-tones</span><span style="--c:#FFD650">+3</span><span style="--c:#FF9113">+2</span><span style="--c:#FF5C72">+1</span>
+  </div>
 
   <!-- Editorial Masthead (Living Biomorphic Container) -->
   <header class="masthead" id="mastheadPod">
@@ -1116,6 +1156,7 @@
 
   <!-- Top-Right Editorial Actions -->
   <div class="top-actions">
+    <button class="nav-btn" id="btnSearch" aria-expanded="false" aria-controls="searchPanel">Search</button>
     <button class="nav-btn" id="btnCtrl">Controls</button>
     <button class="nav-btn" id="btnAudio">432 Hz: Off</button>
     <button class="nav-btn" id="btnMonograph">Theorem &amp; Data</button>
@@ -1138,6 +1179,7 @@
       <button class="chapter-btn" data-mode="slice345">02 3-4-5 Triangle</button>
       <button class="chapter-btn" data-mode="russell">03 Russell Wavefield</button>
       <button class="chapter-btn" data-mode="evo">04 Thunderstorm EVO</button>
+      <button class="chapter-btn" data-mode="unified">05 Unified</button>
     </div>
     <div class="dock-seg dock-scrubber">
       <span>PHASE</span>
@@ -1233,8 +1275,8 @@
     <div class="drawer-body">
       <div class="tab-pane active" id="pane-element">
         <div>
-          <input type="text" class="search-input" id="elSearch" placeholder="Search element (H, Ar, Xe, Rn, Fe, W, Pt)..." autocomplete="off" />
-          <div class="search-hits" id="searchHits"></div>
+          <input type="text" class="search-input" id="elSearch" placeholder="Any element: gold, Au or 79" autocomplete="off" />
+          <div class="search-list" id="searchHits"></div>
         </div>
         <div class="el-header">
           <div class="el-monolith" id="elMonolith">
@@ -1253,6 +1295,17 @@
           <div class="kv-box"><div class="kv-k">Melting Point</div><div class="kv-v" id="elMelt">-259.20 °C</div></div>
           <div class="kv-box"><div class="kv-k">Polarity / Tone</div><div class="kv-v" id="elPol">0 / Neutral</div></div>
           <div class="kv-box"><div class="kv-k">Harmonic Class</div><div class="kv-v" id="elClass">PROTIUM CORE</div></div>
+        </div>
+        <div class="el-links">
+          <div class="el-nav">
+            <button class="chip" id="elPrev">‹ Previous</button>
+            <button class="chip active" id="elShow">Show on model</button>
+            <button class="chip" id="elNext">Next ›</button>
+          </div>
+          <div class="sec-label">In the two models</div>
+          <p class="el-models" id="elModels"></p>
+          <div class="sec-label" id="elColumnLabel">Same column in 05 Unified</div>
+          <div class="search-hits" id="elColumn"></div>
         </div>
         <div>
           <div class="sec-label" style="margin-bottom:8px;">3-4-5 Right Triangle ATV Derivation (Plate 22)</div>
@@ -1380,6 +1433,12 @@
       { idx: 14, val: '-2', cls: 'DIAD',   pol: '- Negative', color: 0x6f6bff, hex: '#6F6BFF', ink: '#ffffff', angleDeg: 315 },
       { idx: 15, val: '-1', cls: 'MONAD',  pol: '- Negative', color: 0x641f91, hex: '#641F91', ink: '#ffffff', angleDeg: 337.5 }
     ];
+
+    // Unified view only: Russell's mid-tones get their own two colours, one each side of the crest.
+    const MID_TONES = {
+      before: { val: '−3', cls: 'MID-TONE', pol: '- Negative side', color: 0x33dfd0, hex: '#33DFD0', angleDeg: 0 },
+      after: { val: '+3', cls: 'MID-TONE', pol: '+ Positive side', color: 0x6fdd5b, hex: '#6FDD5B', angleDeg: 0 }
+    };
 
     const ELEMENTS = [
       [1, 'H', 'Hydrogen (Protium)', 1.008, -259.2, 0, -1, 'Singularity Zero-Point Fuel',
@@ -2389,7 +2448,7 @@
       ctx.restore();
     }
 
-    function makeUltraHDTileTex(el, secHex) {
+    function makeUltraHDTileTex(el, secHex, fitSymbol) {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 512;
       const ctx = c.getContext('2d');
@@ -2419,9 +2478,18 @@
       const symFont = sym.length > 3
         ? '800 196px "Syne", sans-serif'
         : (sym.length === 2 ? '800 308px "Syne", sans-serif' : '800 352px "Syne", sans-serif');
-      drawJuicy3DText(ctx, sym, 256, 254, symFont, 'center', 'middle', secHex, 10);
+      let fittedFont = symFont;
+      if (fitSymbol) {
+        ctx.font = symFont;
+        const width = ctx.measureText(sym).width;
+        if (width > 420) fittedFont = symFont.replace(/(\d+)px/, (m, px) => `${Math.floor(px * 420 / width)}px`);
+      }
+      drawJuicy3DText(ctx, sym, 256, 254, fittedFont, 'center', 'middle', secHex, 10);
 
-      drawJuicy3DText(ctx, el[2].split(' ')[0].slice(0, 9).toUpperCase(), 256, 482, '700 66px "IBM Plex Mono", monospace', 'center', 'bottom', secHex, 5);
+      const label = el[2].split(' ')[0].slice(0, fitSymbol ? 20 : 9).toUpperCase();
+      // Long names (Rutherfordium, Protactinium) shrink to fit instead of being cut off.
+      const labelPx = fitSymbol ? Math.min(66, Math.floor(770 / label.length)) : 66;
+      drawJuicy3DText(ctx, label, 256, 482, `700 ${labelPx}px "IBM Plex Mono", monospace`, 'center', 'bottom', secHex, 5);
 
       const tex = new THREE.CanvasTexture(c);
       tex.encoding = THREE.sRGBEncoding;
@@ -3809,7 +3877,8 @@
       `,
       transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
     });
-    rootGroup.add(new THREE.Points(pGeo, pMat));
+    const particlePoints = new THREE.Points(pGeo, pMat);
+    rootGroup.add(particlePoints);
 
     function stepPhysics(dt) {
       const spdMult = state.vortexSpeed * (1.0 + state.burstEnergy * 2.6);
@@ -3900,7 +3969,7 @@
         const pts = Array.from(camState.pointers.values());
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         if (camState.lastPinch > 0) {
-          camState.desiredSpherical.radius = THREE.MathUtils.clamp(camState.desiredSpherical.radius + (camState.lastPinch - dist) * 0.06, 5.5, 62);
+          camState.desiredSpherical.radius = THREE.MathUtils.clamp(camState.desiredSpherical.radius + (camState.lastPinch - dist) * 0.06, 5.5, unifiedActive ? 170 : 62);
         }
         camState.lastPinch = dist;
         return;
@@ -3950,7 +4019,7 @@
     domEl.addEventListener('pointercancel', (e) => { camState.pointers.delete(e.pointerId); camState.dragging = false; });
     domEl.addEventListener('wheel', (e) => {
       e.preventDefault();
-      camState.desiredSpherical.radius = THREE.MathUtils.clamp(camState.desiredSpherical.radius + e.deltaY * 0.014, 2.4, 62); camState.motionTimer = 0.35;
+      camState.desiredSpherical.radius = THREE.MathUtils.clamp(camState.desiredSpherical.radius + e.deltaY * 0.014, 2.4, unifiedActive ? 170 : 62); camState.motionTimer = 0.35;
     }, { passive: false });
 
     window.addEventListener('keydown', (e) => {
@@ -3970,6 +4039,8 @@
       else if (p === 'front') { camState.desiredTarget.set(0, 0, 0); camState.desiredSpherical.set(21.5, 1.35, 0.0); }
       else if (p === 'slice') { camState.desiredTarget.set(-1.4, 0.5, 0); camState.desiredSpherical.set(20.0, 1.32, 0.16); }
       else if (p === 'throat') { camState.desiredTarget.set(0, 0.1, 0); camState.desiredSpherical.set(9.2, 0.85, 0.40); }
+      if (unifiedActive) { camState.desiredTarget.multiplyScalar(UNIFIED_SCALE); camState.desiredSpherical.radius *= UNIFIED_SCALE; }
+      if (window.__syncOrbitUI) window.__syncOrbitUI();
     }
 
     // =========================================================================
@@ -3985,7 +4056,11 @@
       mouseNDC.y = -((cy - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(mouseNDC, camera);
       // Element tiles ALWAYS have priority so clicking an element is never hijacked
-      const elHits = raycaster.intersectObjects(clickableMeshes, false);
+      const pickables = unifiedActive
+        ? unifiedPickables.concat(clickableMeshes.filter((m) => m === protiumSphere || (m.userData.sectorBadge && m.userData.badgeGroup.visible)))
+        : clickableMeshes;
+      const shown = (mesh) => { for (let o = mesh; o; o = o.parent) if (!o.visible) return false; return true; };
+      const elHits = raycaster.intersectObjects(pickables, false).filter((hit) => shown(hit.object));
       if (elHits.length) return elHits[0].object;
       if (wavefieldGroup.visible && window.__wavefieldPickables && window.__wavefieldPickables.length) {
         const wHits = raycaster.intersectObjects(window.__wavefieldPickables, false);
@@ -4027,14 +4102,15 @@
 
     function populateFocusCard(el) {
       const [z, sym, name, mass, melt, oct, secIdx, cat, note] = el;
-      const sec = secIdx >= 0 ? SECTORS[secIdx] : { val: 'CORE', cls: 'PROTIUM CORE', pol: '0 / Neutral', hex: '#FFD650', angleDeg: 0 };
+      const sec = secIdx >= 0 ? (MID_TONES[el[9]] || SECTORS[secIdx]) : { val: 'CORE', cls: 'PROTIUM CORE', pol: '0 / Neutral', hex: '#FFD650', angleDeg: 0 };
       document.getElementById('fcSym').textContent = sym;
+      document.getElementById('fcSym').style.fontSize = unifiedActive && sym.length > 1 ? '16px' : '';
       document.getElementById('fcSym').style.background = sec.hex;
       document.getElementById('fcSym').style.color = '#ffffff';
       document.getElementById('fcName').textContent = name;
       document.getElementById('fcMeta').textContent = oct === 0
         ? `Z=${z} · OCTAVE 0 · CENTER SINGULARITY`
-        : `Z=${z} · OCTAVE ${oct} · ${sec.val} ${sec.cls} · ${sec.angleDeg}°`;
+        : `Z=${z} · OCTAVE ${oct} · ${sec.val} ${sec.cls}` + (unifiedActive ? (el[9] ? '' : ' TONE') : ` · ${sec.angleDeg}°`);
       const statKeys = focusCard.querySelectorAll('.focus-stat-k');
       if (statKeys.length >= 3) {
         statKeys[0].textContent = 'Atomic Mass';
@@ -4042,9 +4118,10 @@
         statKeys[2].textContent = 'Polarity';
       }
       document.getElementById('fcMass').textContent = `${mass} u`;
-      document.getElementById('fcMelt').textContent = `${melt.toFixed(1)} °C`;
+      document.getElementById('fcMelt').textContent = melt === null ? 'Unknown' : `${melt.toFixed(1)} °C`;
       document.getElementById('fcPol').textContent = sec.pol;
       document.getElementById('fcNote').textContent = note;
+      document.getElementById('fcOpenMath').hidden = false;
       focusCard.classList.add('open');
     }
 
@@ -4075,13 +4152,14 @@
         worldNorm.copy(camera.position).sub(worldPos).normalize();
         zoomDist = 4.2;
       } else {
-        const entry = elementTileMap.get(el[0]);
+        const entry = activeTileMap().get(el[0]);
         if (entry) {
           entry.moduleGroup.getWorldPosition(worldPos);
           const q = new THREE.Quaternion();
           entry.moduleGroup.getWorldQuaternion(q);
           worldNorm.set(0, 0, 1).applyQuaternion(q).normalize();
           zoomDist = Math.max(2.9, entry.baseScale * 3.5);
+          if (unifiedActive) zoomDist *= 1.7;
         }
       }
 
@@ -4125,6 +4203,7 @@
     }
 
     function focusOnWaveNode(wn, worldPos) {
+      document.getElementById('fcOpenMath').hidden = true;
       // Clicking the already-focused wave node toggles back out cleanly
       if (state.focusLocked && state.focusedWaveNodeId === wn.id) {
         exitElementFocus();
@@ -4171,6 +4250,7 @@
         statKeys[2].textContent = 'Polarity';
       }
       const symEl = document.getElementById('fcSym');
+      symEl.style.fontSize = '';
       symEl.textContent = wn.sym;
       symEl.style.background = wn.hex;
       symEl.style.color = '#ffffff';
@@ -4241,6 +4321,7 @@
 
     function focusOnSectorBadge(meta) {
       const { sectorBadge: sec, secIdx, kind, badgeGroup, id } = meta;
+      document.getElementById('fcOpenMath').hidden = true; // badges have no element monograph
       if (state.focusLocked && state.focusedWaveNodeId === id) {
         exitElementFocus();
         return;
@@ -4273,9 +4354,11 @@
       state.selectedZ = null;
       beaconTargetPos.copy(worldPos).add(worldNorm.clone().multiplyScalar(0.08));
       beaconTargetQuat.copy(q);
+      const badgeScale = unifiedActive ? UNIFIED_SCALE : 1;
       beaconTargetScale.set(0.5, 0.5, 0.5);
+      beaconTargetScale.multiplyScalar(badgeScale);
 
-      const desiredOffset = worldNorm.multiplyScalar(4.2);
+      const desiredOffset = worldNorm.multiplyScalar(4.2 * badgeScale);
       const sp = new THREE.Spherical().setFromVector3(desiredOffset);
       sp.phi = THREE.MathUtils.clamp(sp.phi, 0.22, Math.PI - 0.22);
       let dTheta = sp.theta - camState.spherical.theta;
@@ -4288,7 +4371,7 @@
       camState.desiredSpherical.theta = camState.spherical.theta + dTheta;
 
       const info = SECTOR_THEOREM[sec.val] || SECTOR_THEOREM['0'];
-      const members = ELEMENTS.filter((e) => e[6] === secIdx).map((e) => `${e[1]} (${e[2]})`).join(', ');
+      const members = activeElements().filter((e) => e[6] === secIdx && !e[9]).map((e) => `${e[1]} (${e[2]})`).join(', ');
 
       const statKeys = focusCard.querySelectorAll('.focus-stat-k');
       if (statKeys.length >= 3) {
@@ -4297,6 +4380,7 @@
         statKeys[2].textContent = 'Polarity';
       }
       const symEl = document.getElementById('fcSym');
+      symEl.style.fontSize = '';
       symEl.textContent = sec.val;
       symEl.style.background = sec.hex;
       symEl.style.color = (sec.ink === '#1e0d3d') ? '#1e0d3d' : '#ffffff';
@@ -4345,7 +4429,7 @@
       if (moveBeacon) state.selectedZ = el[0];
       state.selectedElement = el;
       const [z, sym, name, mass, melt, oct, secIdx, cat, note] = el;
-      const sec = secIdx >= 0 ? SECTORS[secIdx] : { val: 'CORE', cls: 'PROTIUM CORE', pol: '0 / Neutral', hex: '#d9a441', angleDeg: 0 };
+      const sec = secIdx >= 0 ? (MID_TONES[el[9]] || SECTORS[secIdx]) : { val: 'CORE', cls: 'PROTIUM CORE', pol: '0 / Neutral', hex: '#d9a441', angleDeg: 0 };
 
       document.getElementById('elZ').textContent = z;
       document.getElementById('elSym').textContent = sym;
@@ -4356,14 +4440,14 @@
       document.getElementById('elCat').textContent = cat;
       document.getElementById('elCoord').textContent = oct === 0
         ? 'OCTAVE 0 · CENTER SINGULARITY'
-        : `OCTAVE ${oct} · ${sec.angleDeg}° MERIDIAN (${sec.val})`;
+        : (unifiedActive ? `OCTAVE ${oct} · ${sec.val} ${el[9] ? 'MID-TONE' : 'TONE'}` : `OCTAVE ${oct} · ${sec.angleDeg}° MERIDIAN (${sec.val})`);
       document.getElementById('elMass').textContent = `${mass} u`;
-      document.getElementById('elMelt').textContent = `${melt.toFixed(2)} °C`;
+      document.getElementById('elMelt').textContent = melt === null ? 'Unknown' : `${melt.toFixed(2)} °C`;
       document.getElementById('elPol').textContent = sec.pol;
       document.getElementById('elClass').textContent = sec.cls;
       document.getElementById('elNote').textContent = note;
 
-      const base3 = melt, unit = base3 / 3.0, side4 = unit * 4.0, side5 = Math.abs(unit * 5.0);
+      const base3 = melt === null ? 0 : melt, unit = base3 / 3.0, side4 = unit * 4.0, side5 = Math.abs(unit * 5.0);
       const sqArea = base3 * side4, triArea = Math.abs(sqArea) / 2.0;
       const perHr = triArea / 24.0, perMin = perHr / 60.0, perSec = perMin / 60.0, perArc = perSec / 60.0, perArc2 = perArc / 60.0;
 
@@ -4376,6 +4460,7 @@
       document.getElementById('mMin').textContent = perMin.toFixed(4);
       document.getElementById('mSec').textContent = perSec.toFixed(5);
       document.getElementById('mArc').textContent = `${perArc.toFixed(5)} → ${perArc2.toFixed(6)}`;
+      if (melt === null) ['mZero', 'mMatter', 'mLight', 'mSq', 'mArea', 'mHr', 'mMin', 'mSec', 'mArc'].forEach((id) => { document.getElementById(id).textContent = '—'; });
 
       if (moveBeacon) {
         if (z === 1) {
@@ -4383,7 +4468,7 @@
           beaconTargetQuat.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
           beaconTargetScale.set(1.15, 1.15, 1.15);
         } else {
-          const entry = elementTileMap.get(z);
+          const entry = activeTileMap().get(z);
           if (entry) {
             const liveScale = entry.moduleGroup.scale.x || 1.0;
             const forwardOffset = new THREE.Vector3(0, 0, 0.08 * liveScale).applyQuaternion(entry.moduleGroup.quaternion);
@@ -4407,6 +4492,7 @@
           elHead.classList.add('bio-settle');
         }
       }
+      if (window.__linkMonograph) window.__linkMonograph(el);
       playTone(216 * Math.pow(2, (oct % 3) * 0.5) * (1 + ((secIdx + 1) / 16) * 0.5), 0.5, 0.1);
     }
 
@@ -4458,6 +4544,7 @@
     function applyMode(mode) {
       if (state.focusLocked) exitElementFocus();
       state.mode = mode;
+      setUnified(mode === 'unified');
       document.querySelectorAll('.chapter-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
       if (mode === 'matrix') {
         setSlice(0);
@@ -4481,6 +4568,14 @@
         state.showVortex = true; document.getElementById('chkVortex').checked = true;
         setCameraPreset('throat');
         triggerBurst();
+      } else if (mode === 'unified') {
+        setSlice(0);
+        state.showTriangle = false; triangleGroup.visible = false; document.getElementById('chkTriangle').checked = false;
+        state.showWavefield = false; wavefieldGroup.visible = false; document.getElementById('chkWavefield').checked = false;
+        setCameraPreset('iso');
+        const fit = Math.max(1, 1.25 / camera.aspect);
+        camState.desiredSpherical.set(Math.min(170, 88 * fit), 0.98, 0.3);
+        camState.desiredTarget.set(0, 0, 0);
       }
     }
 
@@ -4670,23 +4765,360 @@
     });
 
     const elSearch = document.getElementById('elSearch');
-    const searchHits = document.getElementById('searchHits');
-    elSearch.addEventListener('input', () => {
-      const q = elSearch.value.trim().toLowerCase();
-      searchHits.innerHTML = '';
-      if (!q) return;
-      ELEMENTS.filter((e) => e[1].toLowerCase().includes(q) || e[2].toLowerCase().includes(q) || String(e[0]) === q)
-        .slice(0, 8)
-        .forEach((m) => {
-          const btn = document.createElement('button');
-          btn.className = 'chip';
-          btn.textContent = `${m[1]} (${m[0]})`;
-          btn.addEventListener('click', () => { selectElement(m, true); elSearch.value = ''; searchHits.innerHTML = ''; });
-          searchHits.appendChild(btn);
-        });
-    });
 
     selectElement(ELEMENTS[0], true);
+
+    // =========================================================================
+    // 9B. UNIFIED HARMONIC MODEL — Bendall spokes + Russell 1926 mid-tones (118)
+    // Built only when first opened, so Bendall's views carry no extra load.
+    // =========================================================================
+    const UNIFIED_SCALE = 3.3;
+    const UNIFIED_DATA = `H Hydrogen 1.008 -259.2|He Helium 4.0026 -272.2|Li Lithium 6.94 180.5|Be Beryllium 9.0122 1287|B Boron 10.81 2076|C Carbon 12.011 3550|N Nitrogen 14.007 -210|O Oxygen 15.999 -218.79|F Fluorine 18.998 -219.67|Ne Neon 20.180 -248.59|Na Sodium 22.990 97.79|Mg Magnesium 24.305 650|Al Aluminum 26.982 660.32|Si Silicon 28.085 1414|P Phosphorus 30.974 44.15|S Sulfur 32.06 115.21|Cl Chlorine 35.45 -101.5|Ar Argon 39.948 -189.4|K Potassium 39.098 63.5|Ca Calcium 40.078 842|Sc Scandium 44.956 1541|Ti Titanium 47.867 1668|V Vanadium 50.942 1910|Cr Chromium 51.996 1907|Mn Manganese 54.938 1246|Fe Iron 55.845 1538|Co Cobalt 58.933 1495|Ni Nickel 58.693 1455|Cu Copper 63.546 1084.62|Zn Zinc 65.38 419.53|Ga Gallium 69.723 29.76|Ge Germanium 72.630 938.25|As Arsenic 74.922 817|Se Selenium 78.971 221|Br Bromine 79.904 -7.2|Kr Krypton 83.798 -157.37|Rb Rubidium 85.468 39.3|Sr Strontium 87.62 777|Y Yttrium 88.906 1526|Zr Zirconium 91.224 1855|Nb Niobium 92.906 2477|Mo Molybdenum 95.95 2623|Tc Technetium 98 2157|Ru Ruthenium 101.07 2334|Rh Rhodium 102.91 1964|Pd Palladium 106.42 1554.9|Ag Silver 107.87 961.78|Cd Cadmium 112.41 321.07|In Indium 114.82 156.6|Sn Tin 118.71 231.93|Sb Antimony 121.76 630.63|Te Tellurium 127.60 449.51|I Iodine 126.90 113.7|Xe Xenon 131.29 -111.75|Cs Cesium 132.91 28.5|Ba Barium 137.33 727|La Lanthanum 138.91 920|Ce Cerium 140.12 799|Pr Praseodymium 140.91 931|Nd Neodymium 144.24 1016|Pm Promethium 145 1042|Sm Samarium 150.36 1072|Eu Europium 151.96 822|Gd Gadolinium 157.25 1313|Tb Terbium 158.93 1359|Dy Dysprosium 162.50 1412|Ho Holmium 164.93 1472|Er Erbium 167.26 1529|Tm Thulium 168.93 1545|Yb Ytterbium 173.05 824|Lu Lutetium 174.97 1652|Hf Hafnium 178.49 2233|Ta Tantalum 180.95 3017|W Tungsten 183.84 3422|Re Rhenium 186.21 3186|Os Osmium 190.23 3033|Ir Iridium 192.22 2446|Pt Platinum 195.08 1768.3|Au Gold 196.97 1064.18|Hg Mercury 200.59 -38.83|Tl Thallium 204.38 304|Pb Lead 207.2 327.46|Bi Bismuth 208.98 271.4|Po Polonium 209 254|At Astatine 210 302|Rn Radon 222 -71|Fr Francium 223 27|Ra Radium 226 700|Ac Actinium 227 1050|Th Thorium 232.04 1750|Pa Protactinium 231.04 1572|U Uranium 238.03 1132.2|Np Neptunium 237 644|Pu Plutonium 244 640|Am Americium 243 1176|Cm Curium 247 1345|Bk Berkelium 247 986|Cf Californium 251 900|Es Einsteinium 252 860|Fm Fermium 257 1527|Md Mendelevium 258 827|No Nobelium 259 827|Lr Lawrencium 266 1627|Rf Rutherfordium 267 2100|Db Dubnium 268 -|Sg Seaborgium 269 -|Bh Bohrium 270 -|Hs Hassium 271 -|Mt Meitnerium 276 -|Ds Darmstadtium 281 -|Rg Roentgenium 282 -|Cn Copernicium 285 -|Nh Nihonium 286 -|Fl Flerovium 289 -|Mc Moscovium 286 -|Lv Livermorium 293 -|Ts Tennessine 294 -|Og Oganesson 295 -`
+      .split('|').map((row, i) => {
+        const [sym, name, mass, melt] = row.split(' ');
+        return { z: i + 1, sym, name, mass: Number(mass), melt: melt === '-' ? null : Number(melt) };
+      });
+
+    // Russell's printed tone numbers (The Universal One, 1926). Missing keys = not in his table.
+    const RUSSELL_TONE = { 1: '401+' };
+    const tones = (z, list) => list.split(' ').forEach((t, i) => { if (t !== '-') RUSSELL_TONE[z + i] = t; });
+    [[2, 500], [10, 600]].forEach(([z, o]) => tones(z, `${o}= ${o + 1}+ ${o + 2}+ ${o + 3}+ ${o + 4}‡ ${o + 3}− ${o + 2}− ${o + 1}−`));
+    [[18, 700], [36, 800]].forEach(([z, o]) => tones(z, [`${o}=`, `${o + 1}+`, `${o + 2}+`, `${o + 3}+`, ...'ABCDE'.split('').map((l) => `${o + 3}${l}+`), `${o + 4}‡`, ...'EDCBA'.split('').map((l) => `${o + 3}${l}−`), `${o + 3}−`, `${o + 2}−`, `${o + 1}−`].join(' ')));
+    tones(54, ['900=', '901+', '902+', '903+', ...'ABCDEFGHIJKLM'.split('').map((l) => `903${l}+`), '904‡'].join(' '));
+    tones(72, '- 903K− 903J− - 903H− 903G− 903F− 903D− 903C− 903B− 903A− 903− 902− 901− 1000= 1001+ 1002+ 1003+ 1003A+ 1003B+ 1003C+ 1003D+ 1003E+');
+    const RUSSELL_OPEN = new Set([43, 61, 85, 87]);
+    const RUSSELL_NAME = { 72: 'Russell leaves open places here.', 75: 'Russell leaves open places here.', 86: 'Russell calls it Niton.', 91: 'Russell calls it Uranium XII.', 93: 'Russell calls it Uridium.', 94: 'Russell calls it Urium.' };
+
+    const NOBLE = [2, 10, 18, 36, 54, 86, 118];
+
+    const unifiedElements = [ELEMENTS[0]];
+    const unifiedTileMap = new Map();
+    const unifiedPickables = [];
+    let unifiedGroup = null;
+    let unifiedActive = false;
+
+    // Russell numbers the octave that opens at Helium 5, and stops at ten.
+    const octaveOf = (z) => (z === 1 ? 0 : Math.min(10, 4 + NOBLE.filter((n) => z >= n).length));
+
+    // Elements 105–118: discovery, longest-lived isotope (Nubase 2026, ciaaw.org),
+    // predicted outer electrons, lighter column-mate and what chemistry has shown or predicts.
+    const SUPERHEAVY = {
+      105: ['1968–70, Dubna and Berkeley', 'Db-268, about 17 hours', '6d³ 7s²', 'tantalum', 'Experiments show group-5 behaviour, like niobium and tantalum.'],
+      106: ['1974, Berkeley and Livermore', 'Sg-269, about 16 minutes', '6d⁴ 7s²', 'tungsten', 'Experiments show it forms compounds like tungsten’s.'],
+      107: ['1981, GSI Darmstadt', 'Bh-270, about 5 minutes', '6d⁵ 7s²', 'rhenium', 'Experiments show a volatile oxychloride, like rhenium.'],
+      108: ['1984, GSI Darmstadt', 'Hs-271, about 70 seconds', '6d⁶ 7s²', 'osmium', 'Experiments show a volatile tetroxide, like osmium.'],
+      109: ['1982, GSI Darmstadt', 'Mt-276, about 7 seconds', '6d⁷ 7s²', 'iridium', 'Chemistry untested; predicted to be a dense noble metal like iridium.'],
+      110: ['1994, GSI Darmstadt', 'Ds-282, about 2 minutes (uncertain)', '6d⁸ 7s²', 'platinum', 'Chemistry untested; predicted to be a noble metal like platinum.'],
+      111: ['1994, GSI Darmstadt', 'Rg-282, about 2 minutes', '6d⁹ 7s²', 'gold', 'Chemistry untested; predicted to be a noble metal like gold.'],
+      112: ['1996, GSI Darmstadt', 'Cn-286, about 70 seconds (uncertain)', '6d¹⁰ 7s²', 'mercury', 'Experiments show a very volatile metal that bonds to gold. Predicted melting point near 10 °C.'],
+      113: ['2004, RIKEN Japan', 'Nh-286, about 12 seconds', '7s² 7p¹', 'thallium', 'Only early experiments; predicted to favour the +1 state.'],
+      114: ['1999, Dubna and Livermore', 'Fl-291, about 5 seconds (uncertain)', '7s² 7p²', 'lead', 'Experiments show a volatile, weakly reactive metal. Predicted melting point near 11 °C.'],
+      115: ['2003, Dubna and Livermore', 'Mc-286, about 80 seconds (uncertain)', '7s² 7p³', 'bismuth', 'Predicted to be a metal favouring +1 and +3. Predicted melting point near 400 °C.'],
+      116: ['2000, Dubna and Livermore', 'Lv-293, about 70 milliseconds', '7s² 7p⁴', 'polonium', 'Chemistry untested; predicted to favour the +2 state.'],
+      117: ['2010, Dubna with US laboratories', 'Ts-294, about 70 milliseconds', '7s² 7p⁵', 'astatine', 'Predicted to be more metal-like than other halogens.'],
+      118: ['2002, Dubna and Livermore', 'Og-295, about 0.7 seconds (very uncertain)', '7s² 7p⁶', 'radon', 'Predicted to be a reactive solid, unlike a typical noble gas.']
+    };
+
+    function superheavyNote(z) {
+      const [found, isotope, outer, mate, chemistry] = SUPERHEAVY[z];
+      const russell = z === 118
+        ? 'closes the spiral on the inert line, Russell’s still point.'
+        : `mirrors ${UNIFIED_DATA[(z <= 114 ? 208 - z : 204 - z) - 1].name} across the ±4 crest, Russell’s tonal-mate rule.`;
+      return `MEASURED: first made ${found}. Longest-lived isotope ${isotope}. Lighter column-mate: ${mate}. `
+        + `SCIENCE: predicted outer electrons ${outer}. ${chemistry} `
+        + `MODEL EXTRAPOLATION (not written by either author): ${z >= 115 && z <= 117 ? `fills Bendall’s ${'XYZ'[z - 115]} position and ` : ''}${russell}`;
+    }
+
+    function unifiedRecord(d, secIdx, side) {
+      const isMid = !!side;
+      if (d.z === 1) return ELEMENTS[0];
+      const z = d.z;
+      const onBendall = !isMid && z <= 104;
+      if (z >= 105) return [z, d.sym, d.name, d.mass, d.melt, octaveOf(z), secIdx, 'Superheavy · Model Extrapolation', superheavyNote(z), side];
+      const parts = [];
+      if (isMid) parts.push(`Russell mid-tone: it sits between Bendall’s ${side === 'before' ? '−3 and ±4' : '±4 and +3'} columns.`);
+      else parts.push('A position on Bendall’s wheel.');
+      if (z === 57 || z === 89) parts.push('Bendall groups this series into one tile; here it is opened out.');
+      if (RUSSELL_OPEN.has(z)) parts.push(`Russell 1926 tone ${RUSSELL_TONE[z]}: a place he left unnamed.`);
+      else if (RUSSELL_TONE[z]) parts.push(`Russell 1926 tone ${RUSSELL_TONE[z]} (his + and − run opposite to Bendall’s).`);
+      else if (z < 105 && !RUSSELL_NAME[z]) parts.push('Not in Russell’s 1926 table.');
+      if (RUSSELL_NAME[z]) parts.push(RUSSELL_NAME[z]);
+      if (z >= 99 && d.melt !== null) parts.push('Melting point is a prediction.');
+      const cat = onBendall ? 'Bendall Wheel Tone' : 'Russell Mid-Tone';
+      return [z, d.sym, d.name, d.mass, d.melt, octaveOf(z), secIdx, cat, parts.join(' '), side];
+    }
+
+    // <unified-layout>
+    // One turn = one octave. Every tone has one fixed angle, so each column is one tone:
+    // 0 inert, −1, −2, −3, (mid-tones), ±4 opposite the inerts, (mid-tones), +3, +2, +1.
+    const U_R = TORUS_R * UNIFIED_SCALE;
+    // Russell's printed mirror places below Lutetium (13 per side; two are left empty).
+    const LUTECIUM_MATES = { 72: 2, 73: 3, 74: 4, 75: 5, 76: 6, 77: 7, 78: 8, 79: 10, 80: 11, 81: 12, 82: 13 };
+    function unifiedLayout() {
+      const ANCHORS = [2, 6, 10, 14, 18, 27, 36, 45, 54, 71, 86, 104, 118]; // inert, crest, inert…
+      const slots = [];
+      for (let z = 2; z <= 118; z++) {
+        let q = ANCHORS.findIndex((anchor) => z < anchor) - 1;
+        if (q < 0) q = ANCHORS.length - 2;
+        const from = ANCHORS[q], to = ANCHORS[q + 1];
+        const risingHalf = q % 2 === 0; // inert → crest
+        const turn = z === 118 ? 6 : Math.floor(q / 2);
+        let theta, secIdx, side;
+        if (z === 118) { theta = 0; secIdx = 0; }
+        else if (risingHalf) {
+          const step = z - from, mids = to - from - 4;
+          if (step < 4) { theta = step * 22.5; secIdx = (16 - step) % 16; }
+          else {
+            // Counted outward from the crest; Rf's side mirrors the 14 places of Ac–Lr.
+            theta = 180 - 11.25 - 90 * (to - z - 0.5) / mids;
+            secIdx = 13; side = 'before';
+          }
+        } else {
+          const fromEnd = to - z;
+          if (z === from) { theta = 180; secIdx = 12; }
+          else if (fromEnd <= 3) { theta = 360 - fromEnd * 22.5; secIdx = 8 + fromEnd; }
+          else {
+            let d = z - from, places = to - from - 4;
+            if (from === 71) { d = LUTECIUM_MATES[z]; places = 13; }
+            if (from === 104) places = 14;
+            theta = 180 + 11.25 + 90 * (d - 0.5) / places;
+            secIdx = 11; side = 'after';
+          }
+        }
+        const p = turn + theta / 360;
+        // The spiral descends evenly from the top of the torus, over the rim, to the underside.
+        const v = 2.2 - p * (3.95 / 6);
+        slots.push({ z, p, v, theta, secIdx, side, size: side ? 1.7 : (turn === 0 ? 2.1 : 2.6) });
+      }
+      return slots;
+    }
+    // </unified-layout>
+
+    function spiralPoint(p, lift) {
+      const v = 2.2 - p * (3.95 / 6);
+      const u = -p * Math.PI * 2;
+      return { u, v, pos: hornTorusPoint(u, v, U_R * lift, TORUS_SY) };
+    }
+
+    // The torus keeps Bendall's original colours; only the badges move, to label the element columns.
+    function arrangeBadges(on) {
+      document.getElementById('toneLegend').hidden = !on;
+      // Move one badge pair per tone onto its new meridian; the duplicates are hidden.
+      hardwareGroup.children.forEach((g) => {
+        const meta = g.children[0] && g.children[0].userData;
+        if (!meta || !meta.sectorBadge) return;
+        if (!g.userData.home) g.userData.home = { pos: g.position.clone(), quat: g.quaternion.clone() };
+        g.position.copy(g.userData.home.pos);
+        g.quaternion.copy(g.userData.home.quat);
+        g.scale.setScalar(1);
+        const tone = (16 - meta.secIdx) % 16; // 0 = inert … 7 = +1
+        g.visible = !on || tone < 8;
+        if (!on || tone >= 8) return;
+        const theta = [0, 22.5, 45, 67.5, 180, 292.5, 315, 337.5][tone];
+        // Seat the badges on the underside, below where the spiral ends.
+        const u = (-theta * Math.PI) / 180;
+        const v = meta.kind === 'val' ? -2.1 : -2.45;
+        g.position.copy(hornTorusPoint(u, v, TORUS_R * 1.078, TORUS_SY));
+        const normal = new THREE.Vector3(Math.cos(v) * Math.sin(u), Math.sin(v) / TORUS_SY, -Math.cos(v) * Math.cos(u)).normalize();
+        g.quaternion.setFromRotationMatrix(new THREE.Matrix4().lookAt(normal, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)));
+        g.scale.setScalar(meta.kind === 'val' ? 0.55 : 0.35);
+      });
+    }
+
+    function buildUnifiedModel() {
+      if (unifiedGroup) return;
+      unifiedGroup = new THREE.Group();
+      unifiedGroup.visible = false;
+      rootGroup.add(unifiedGroup);
+
+      const slots = unifiedLayout();
+
+      const housingMats = new Map();
+      const struts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.05, 1, 8), obsidianMetalMat, 117);
+      struts.frustumCulled = false;
+      const strutDummy = new THREE.Object3D();
+      unifiedGroup.add(struts);
+      slots.forEach((slot, slotIndex) => {
+        const el = unifiedRecord(UNIFIED_DATA[slot.z - 1], slot.secIdx, slot.side);
+        unifiedElements.push(el);
+        const sec = MID_TONES[slot.side] || SECTORS[slot.secIdx];
+        const s = slot.size;
+        const { u, v, pos } = spiralPoint(slot.p, 1.085);
+        const nDir = new THREE.Vector3(Math.cos(v) * Math.sin(u), Math.sin(v) / TORUS_SY, -Math.cos(v) * Math.cos(u)).normalize();
+
+        const moduleGroup = new THREE.Group();
+        moduleGroup.position.copy(pos);
+        moduleGroup.lookAt(pos.clone().add(nDir));
+
+        if (!housingMats.has(sec.color)) housingMats.set(sec.color, makeJuicyCartoonMat(sec.color));
+        const housing = new THREE.Mesh(createBeveledHousingGeo(s, s * 0.94, 0.10), housingMats.get(sec.color));
+
+        // 256px faces: 117 of them stay light on tablet graphics memory.
+        const big = makeUltraHDTileTex(el, sec.hex, true);
+        const small = document.createElement('canvas');
+        small.width = small.height = 256;
+        small.getContext('2d').drawImage(big.image, 0, 0, 256, 256);
+        big.image = small;
+        big.needsUpdate = true;
+        const faceMat = makeJuicyCartoonMat(sec.color, { map: big, isFace: true });
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(s * 0.90, s * 0.82), faceMat);
+        face.position.z = 0.084;
+        face.userData = { element: el, baseScale: s, sector: sec, moduleGroup };
+        housing.userData = face.userData;
+
+        const anchor = hornTorusPoint(u, v, U_R * 0.985, TORUS_SY);
+        const strut = pos.distanceTo(anchor);
+        strutDummy.position.copy(pos).add(anchor).multiplyScalar(0.5);
+        strutDummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pos.clone().sub(anchor).normalize());
+        strutDummy.scale.set(1, strut, 1);
+        strutDummy.updateMatrix();
+        struts.setMatrixAt(slotIndex, strutDummy.matrix);
+
+        moduleGroup.add(housing, face);
+        unifiedGroup.add(moduleGroup);
+        unifiedPickables.push(face, housing);
+        unifiedTileMap.set(el[0], { moduleGroup, baseScale: s, element: el });
+      });
+
+      // One unbroken spiral threading every element in order.
+      const path = [];
+      for (let i = 0; i <= 720; i++) path.push(spiralPoint((i / 720) * 6, 1.055).pos);
+      unifiedGroup.add(new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), 1440, 0.14, 8, false), brassMat));
+    }
+
+    const activeTileMap = () => (unifiedActive ? unifiedTileMap : elementTileMap);
+    const activeElements = () => (unifiedActive ? unifiedElements : ELEMENTS);
+
+    function setUnified(on) {
+      if (on === unifiedActive) return;
+      if (on) buildUnifiedModel();
+      unifiedActive = on;
+      const k = on ? UNIFIED_SCALE : 1;
+      [lobesGroup, innerGoldGroup, hardwareGroup, filamentsGroup, astrolabeGroup, particlePoints].forEach((g) => g.scale.setScalar(k));
+      coreGroup.scale.setScalar(on ? 1.5 : 1);
+      Object.values(octaveRings).forEach((ring) => { ring.visible = !on; });
+      tilesGroup.visible = !on;
+      arrangeBadges(on);
+      if (on) document.querySelector('#octaveBtns .chip[data-oct="0"]').click();
+      document.querySelectorAll('#octaveBtns .chip, #chkTriangle, #chkWavefield').forEach((c) => { c.disabled = on; });
+      if (unifiedGroup) unifiedGroup.visible = on;
+      document.querySelector('.masthead-sub-desktop').textContent = on
+        ? 'Unified Harmonic Model · Bendall + Russell · 118 Elements · Exploratory'
+        : 'Toroidal-Spiral Periodic Table · 720² = 518,400 · 3-4-5 Harmonic Geometry';
+      document.querySelector('.masthead-sub-mobile').textContent = on
+        ? 'Unified · Bendall + Russell · 118' : 'Toroidal-Spiral Periodic Table';
+      selectElement(ELEMENTS[0], true);
+      rebuildMetaballHUD();
+    }
+
+    // =========================================================================
+    // 9C. ONE SEARCH FOR EVERY VIEW + MONOGRAPH LINKS
+    // =========================================================================
+    const SPELLINGS = { 13: 'aluminium', 16: 'sulphur', 55: 'caesium' };
+    const searchPanel = document.getElementById('searchPanel');
+    const btnSearch = document.getElementById('btnSearch');
+    const gSearch = document.getElementById('gSearch');
+    const inView = (z) => activeElements().find((e) => e[0] === z);
+
+    function findElements(text) {
+      const q = text.trim().toLowerCase();
+      if (!q) return [];
+      return UNIFIED_DATA.map((d) => {
+        const names = [d.name.toLowerCase(), SPELLINGS[d.z] || ''];
+        const sym = d.sym.toLowerCase();
+        let rank = 9;
+        if (sym === q || String(d.z) === q) rank = 0;
+        else if (names.some((n) => n && n.startsWith(q))) rank = 1;
+        else if (/^[a-z]{3,}$/.test(q) && names.some((n) => n.includes(q))) rank = 2;
+        return { d, rank };
+      }).filter((m) => m.rank < 9).sort((a, b) => a.rank - b.rank || a.d.z - b.d.z).slice(0, 8).map((m) => m.d);
+    }
+
+    // Stays in the current view when the element is there; otherwise opens 05 Unified.
+    function goToElement(z) {
+      if (!inView(z)) applyMode('unified');
+      else if (!unifiedActive && z !== 1) {
+        const tile = elementTileMap.get(z);
+        if (tile && !tile.moduleGroup.visible) document.querySelector('#octaveBtns .chip[data-oct="0"]').click();
+      }
+      const el = inView(z);
+      state.focusedWaveNodeId = null;
+      focusOnElement(el);
+      closeSearch();
+      if (window.innerWidth < 900) {
+        monographDrawer.classList.remove('open');
+        document.getElementById('btnMonograph').classList.remove('active');
+      }
+    }
+
+    function wireSearch(input, list) {
+      input.addEventListener('input', () => {
+        list.innerHTML = '';
+        const found = findElements(input.value);
+        found.forEach((d) => {
+          const btn = document.createElement('button');
+          btn.className = 'chip search-hit';
+          btn.dataset.z = d.z;
+          const where = inView(d.z) ? 'this view' : 'opens 05 Unified';
+          btn.innerHTML = `<b>${d.sym}</b><span>${d.name} · ${d.z}</span><small>${where}</small>`;
+          btn.addEventListener('click', () => { input.value = ''; list.innerHTML = ''; input.blur(); goToElement(d.z); });
+          list.appendChild(btn);
+        });
+        if (!found.length && input.value.trim()) list.textContent = 'No element matches. Try a name, symbol or number 1–118.';
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { const first = list.querySelector('button'); if (first) first.click(); }
+        if (e.key === 'Escape') closeSearch();
+      });
+    }
+    wireSearch(gSearch, document.getElementById('gHits'));
+    wireSearch(elSearch, document.getElementById('searchHits'));
+
+    function closeSearch() {
+      searchPanel.hidden = true;
+      btnSearch.classList.remove('active');
+      btnSearch.setAttribute('aria-expanded', 'false');
+    }
+    btnSearch.addEventListener('click', () => {
+      if (!searchPanel.hidden) { closeSearch(); return; }
+      searchPanel.hidden = false;
+      btnSearch.classList.add('active');
+      btnSearch.setAttribute('aria-expanded', 'true');
+      gSearch.value = '';
+      document.getElementById('gHits').innerHTML = '';
+      gSearch.focus();
+    });
+
+    const columns = unifiedLayout();
+    window.__linkMonograph = (el) => {
+      const z = el[0];
+      const onWheel = z === 1 || ((z <= 21 || [27, 57, 71, 89, 104].includes(z) || (z >= 33 && z <= 39) || z === 45
+        || (z >= 51 && z <= 56) || (z >= 83 && z <= 88)));
+      const bendall = onWheel ? 'Bendall: a position on his wheel.'
+        : (z >= 115 && z <= 117 ? `Bendall: proposed for his ${'XYZ'[z - 115]} position.` : 'Bendall: not a named position on his wheel.');
+      const russell = z >= 105 ? 'Russell: not in his table; placement is our extrapolation.'
+        : (RUSSELL_TONE[z] ? `Russell: tone ${RUSSELL_TONE[z]}.` : 'Russell: no printed tone for this element.');
+      document.getElementById('elModels').textContent = `${bendall} ${russell}`;
+      const me = columns.find((s) => s.z === z);
+      const mates = me ? columns.filter((s) => s.z !== z && Math.abs(s.theta - me.theta) < 0.01) : [];
+      document.getElementById('elColumnLabel').hidden = !mates.length;
+      const box = document.getElementById('elColumn');
+      box.innerHTML = '';
+      mates.forEach((s) => {
+        const btn = document.createElement('button');
+        btn.className = 'chip';
+        btn.textContent = UNIFIED_DATA[s.z - 1].sym;
+        btn.addEventListener('click', () => goToElement(s.z));
+        box.appendChild(btn);
+      });
+      document.getElementById('elPrev').disabled = z <= 1;
+      document.getElementById('elNext').disabled = z >= 118;
+    };
+    document.getElementById('elShow').addEventListener('click', () => goToElement(state.selectedElement[0]));
+    document.getElementById('elPrev').addEventListener('click', () => goToElement(state.selectedElement[0] - 1));
+    document.getElementById('elNext').addEventListener('click', () => goToElement(state.selectedElement[0] + 1));
+    window.__linkMonograph(state.selectedElement);
 
     // =========================================================================
     // 10. FULL-RETINA HARDWARE-MSAA RENDER LOOP
@@ -5036,7 +5468,7 @@
       const camDamp = 1.0 - Math.exp(-(state.focusLocked ? 3.8 : 5.4) * dt);
 
       // Subtle hero scale elevation on the double-clicked focused element
-      elementTileMap.forEach((entry, zKey) => {
+      activeTileMap().forEach((entry, zKey) => {
         const tgtS = (state.focusLocked && state.focusedZ === zKey) ? 1.18 : 1.0;
         const curS = entry.moduleGroup.scale.x;
         const nextS = curS + (tgtS - curS) * (1.0 - Math.exp(-8.0 * dt));
@@ -5071,7 +5503,7 @@
       updateBioPods(dt);
       // Smooth liquid-droplet glide for beaconMesh between elements and selected badges
       if (state.selectedZ && state.selectedZ !== 1) {
-        const selEntry = elementTileMap.get(state.selectedZ);
+        const selEntry = activeTileMap().get(state.selectedZ);
         if (selEntry) {
           const liveScale = selEntry.moduleGroup.scale.x || 1.0;
           const s = selEntry.baseScale * liveScale * 0.94;
@@ -5154,7 +5586,7 @@
           const beads = window.__wavefieldPulseBeads;
           for (let i = 0; i < beads.length; i++) {
             const b = beads[i];
-            const rawT = (state.burstClock * 0.18 + b.offset) % 1.0;
+            const rawT = (((state.burstClock * 0.18 + b.offset) % 1.0) + 1.0) % 1.0; // never negative: curves reject t < 0
             const t = b.dir > 0 ? (1.0 - rawT) : rawT;
             b.curve.getPoint(t, b.mesh.position);
             const sc = 0.72 + 0.42 * Math.sin(t * Math.PI);
