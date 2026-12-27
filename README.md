@@ -1,7 +1,7 @@
 # Malcolm Bendall’s Plasmoid Unification Model — Visualizer
 
 **Explore the complete interactive visualizer on the live site:**  
-[https://BendallsPUM.replit.app](https://BendallsPUM.replit.app)
+[https://bendallspum.pages.dev/](https://bendallspum.pages.dev/)
 
 The live site is a full browser demo. This repository contains the standalone visualizer source, documentation, tests, and media tour.
 
