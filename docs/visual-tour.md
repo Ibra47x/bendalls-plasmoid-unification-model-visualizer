@@ -2,7 +2,7 @@
 
 This guide shows the live interface in its major views and interaction states. The image and GIF assets are captured from the running application, not assembled as a slideshow.
 
-## The four 3D views
+## The five 3D views
 
 ### 1. Toroidal matrix
 
@@ -27,6 +27,18 @@ The scene shows the cube, octahedron, counter-winding wavefield paths, and proje
 ![Thunderstorm EVO view](media/screenshots/04-thunderstorm-evo.png)
 
 The animated view presents the plasmoid model’s Thunderstorm EVO interpretation.
+
+### 5. Unified
+
+![Unified 118-element view](media/screenshots/11-unified-118.png)
+
+The combined model lays out all 118 elements as an exploratory synthesis of the Bendall and Russell models.
+
+![Global element search](media/screenshots/12-search-any-element.png)
+
+![Unified scientific monograph](media/screenshots/13-unified-monograph.png)
+
+Search by name, symbol or atomic number from any view. The monograph follows the selection; its superheavy-element notes distinguish measured observations, predictions, and model extrapolation.
 
 ## Inspection and controls
 
@@ -76,7 +88,7 @@ The GIFs are 1280×720, 25 frames per second, and use continuous browser recordi
 
 ![Animated tour of the four visualization modes](media/gifs/01-visual-tour.gif)
 
-Switches among the four 3D views while the scenes remain animated.
+Recorded before the Unified view and global search were added; switches among the four original 3D views while the scenes remain animated.
 
 ### Controls and camera
 
@@ -100,8 +112,8 @@ Runs the visual burst effect from the main interface.
 
 | Area | Included controls and content | Visual reference |
 | --- | --- | --- |
-| View selection | Torus Matrix, 3-4-5 Triangle, Russell Wavefield, Thunderstorm EVO | Screenshots 01–04; GIF 01 |
-| Element interactions | Table tiles, focus card, search, element properties, model-specific notes | Screenshots 06–07, 10; GIF 03 |
+| View selection | Torus Matrix, 3-4-5 Triangle, Russell Wavefield, Thunderstorm EVO, Unified | Screenshots 01–04, 11; GIF 01 (original four) |
+| Element interactions | Table tiles, focus card, search, element properties, model-specific notes | Screenshots 06–07, 10, 12–13; GIF 03 |
 | Theorem & Data | Element & ATV, PUM Theorem, Engine Specs | Screenshots 06, 08–09; GIF 03 |
 | Motion and camera | Auto-orbit, orbit speed, camera presets, pause, zoom, pan | Screenshot 05; GIF 02 |
 | Visual parameters | EVO diameter, Lorentz velocity, phase sweep, exposure, octave filters | Screenshot 05; GIF 02 |

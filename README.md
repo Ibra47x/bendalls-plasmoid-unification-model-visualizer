@@ -11,7 +11,7 @@ The live site is a full browser demo. This repository contains the standalone vi
 
 ## Visual tour
 
-Watch the [25 fps, 1280×720 feature tour](docs/media/gifs/01-visual-tour.gif), then open the [complete screenshot and interaction guide](docs/visual-tour.md). The guide documents the first four visualization modes, element inspection, data panels, controls, camera presets, and responsive layout.
+Watch the [25 fps, 1280×720 feature tour](docs/media/gifs/01-visual-tour.gif), then open the [complete screenshot and interaction guide](docs/visual-tour.md). The guide documents all five visualization modes, element inspection, data panels, controls, camera presets, and responsive layout.
 
 ## 05 Unified: all 118 elements
 
@@ -19,7 +19,7 @@ Watch the [25 fps, 1280×720 feature tour](docs/media/gifs/01-visual-tour.gif), 
 
 An exploratory view that combines Bendall's tones with Walter Russell's 1926 octave tables on one toroidal spiral. One loop is one octave, each tone keeps one column and one colour, and in-between elements are shown in turquoise and green.
 
-This is the visualizer's own synthesis, not a model published by either author, and neither model is accepted science. Elements 105–118 appear in neither source: their cards separate measured facts (longest-lived isotopes from [CIAAW](https://ciaaw.org/radioactive-elements.htm)), predictions, and our extrapolated placement. Check card details against primary sources before citing them.
+This is the visualizer's own synthesis, not a model published by either author, and neither model is accepted science. Elements 105–118 appear in neither source: their cards separate measured facts (representative long-lived isotopes from [CIAAW](https://ciaaw.org/radioactive-elements.htm)), predictions, and our extrapolated placement. The bracketed numbers on radioactive-element cards are isotope mass numbers, rather than standard atomic weights. Check card details against primary sources before citing them.
 
 **Search** finds any element by name, symbol or number from any view, and the Scientific Monograph follows your selection.
 
@@ -46,7 +46,7 @@ The screen captures document the model and interface; they are not evidence that
 
 ## Run locally
 
-Requirements: Node.js 18 or newer.
+Requirements: a supported Node.js LTS release (24 LTS recommended). The code is compatible with Node.js 18+, but versions 18 and 20 are end-of-life and no longer receive normal security updates.
 
 ```bash
 npm start

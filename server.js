@@ -7,6 +7,40 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 const ROOT = fs.realpathSync(__dirname);
 
+// Do not serve the checkout itself: Git metadata, configuration and untracked
+// files are not public application assets.
+const PUBLIC_FILES = new Set([
+  'index.html', 'favicon.svg', 'og-preview.jpg', 'robots.txt',
+  'README.md', 'LICENSE', 'LICENSE-SCOPE.md', 'SCIENTIFIC_ATTRIBUTION.md',
+  'THIRD_PARTY_LICENSES.md', 'CONTRIBUTING.md', 'SECURITY.md',
+  'assets/three.min.js', 'assets/THREE-LICENSE.txt',
+  'assets/fonts.css', 'assets/fonts/OFL.txt',
+  ...Array.from({ length: 8 }, (_, i) => `assets/fonts/font_${i}.ttf`),
+  'assets/kloofendal_48d_partly_cloudy_puresky_4k.webp',
+  'assets/kloofendal_48d_partly_cloudy_puresky_8k.webp',
+  'docs/media/README.md', 'docs/visual-tour.md',
+  'docs/media/gifs/01-visual-tour.gif',
+  'docs/media/gifs/02-interactive-controls.gif',
+  'docs/media/gifs/03-element-and-data-explorer.gif',
+  'docs/media/gifs/04-plasma-burst.gif',
+  'docs/media/screenshots/01-torus-matrix.png',
+  'docs/media/screenshots/02-345-geometry.png',
+  'docs/media/screenshots/03-russell-wavefield.png',
+  'docs/media/screenshots/04-thunderstorm-evo.png',
+  'docs/media/screenshots/05-controls.png',
+  'docs/media/screenshots/06-element-details.png',
+  'docs/media/screenshots/07-element-focus.png',
+  'docs/media/screenshots/08-pum-theorem.png',
+  'docs/media/screenshots/09-engine-specs.png',
+  'docs/media/screenshots/09-mobile.jpg',
+  'docs/media/screenshots/10-element-search.png',
+  'docs/media/screenshots/11-unified-118.png',
+  'docs/media/screenshots/12-search-any-element.png',
+  'docs/media/screenshots/13-unified-monograph.png',
+  'docs/media/screenshots/desktop-hero.png',
+]);
+
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -16,6 +50,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
@@ -102,10 +137,20 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (!PUBLIC_FILES.has(relativePath.split(path.sep).join('/'))) {
+    sendError(res, 404, 'Not Found');
+    return;
+  }
+
   try {
     const realPath = await fs.promises.realpath(candidatePath);
     const realRelativePath = path.relative(ROOT, realPath);
     if (realRelativePath === '..' || realRelativePath.startsWith(`..${path.sep}`) || path.isAbsolute(realRelativePath)) {
+      sendError(res, 403, 'Forbidden');
+      return;
+    }
+
+    if (realRelativePath !== relativePath) {
       sendError(res, 403, 'Forbidden');
       return;
     }

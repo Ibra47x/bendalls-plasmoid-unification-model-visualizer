@@ -78,3 +78,31 @@ test('every element from 105 to 118 has a sourced card', () => {
   const table = html.match(/const SUPERHEAVY = \{([\s\S]*?)\n    \};/)?.[1];
   for (let z = 105; z <= 118; z++) assert.match(table, new RegExp(`\\b${z}: \\[`));
 });
+
+test('representative isotope mass numbers agree with their sourced cards', () => {
+  const data = html.match(/const UNIFIED_DATA = `([\s\S]*?)`/)?.[1]
+    .split('|').map((row) => row.split(' '));
+  const cards = html.match(/const SUPERHEAVY = \{([\s\S]*?)\n    \};/)?.[1];
+  assert.equal(data.length, 118);
+  for (let z = 105; z <= 118; z++) {
+    const card = cards.match(new RegExp(`\\b${z}: \\[.*?, '([A-Za-z]+)-(\\d+),`));
+    assert.ok(card, `isotope card Z=${z}`);
+    assert.equal(data[z - 1][0], card[1], `symbol Z=${z}`);
+    assert.equal(data[z - 1][2], card[2], `mass number Z=${z}`);
+  }
+});
+
+test('element cards distinguish isotope mass numbers from atomic weights', () => {
+  const helpers = html.match(/const hasIsotopeMassNumber = [\s\S]*?const elementMassText = [^\n]+;/)?.[0];
+  const { elementMassLabel, elementMassText } = new Function(
+    `${helpers}; return { elementMassLabel, elementMassText };`,
+  )();
+  // CIAAW radioactive-elements table, updated 2 Dec 2026, lists these
+  // elements without standard atomic weights. Thorium, protactinium and
+  // uranium have standard atomic weights and are deliberately excluded.
+  const expected = new Set([43, 61, 84, 85, 86, 87, 88, 89, ...Array.from({ length: 26 }, (_, i) => i + 93)]);
+  for (let z = 1; z <= 118; z++) {
+    assert.equal(elementMassLabel(z), expected.has(z) ? 'Isotope Mass No.' : 'Atomic Weight', `Z=${z}`);
+    assert.equal(elementMassText(z, 1), expected.has(z) ? '[1]' : '1', `Z=${z}`);
+  }
+});

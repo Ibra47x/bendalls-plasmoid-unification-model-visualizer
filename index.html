@@ -14,7 +14,7 @@
   <meta name="twitter:title" content="Malcolm Bendall’s Plasmoid Unification Model" />
   <meta name="twitter:description" content="Interactive exploration of Malcolm Bendall’s Plasmoid Unification Model as a toroidal-spiral periodic table, with harmonic geometry and related visualizations." />
   <meta name="twitter:image" content="/og-preview.jpg" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-h93fwgbiCCBPAoKLZFL4Gv8MwpNO0TCpq6NJUvtmh2I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZfV/IzOrB+2EWDxo8K9dBKgTTGMi7sKUih7Vb79mNFA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>Malcolm Bendall’s Plasmoid Unification Model</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link href="./assets/fonts.css" rel="stylesheet" />
@@ -1117,7 +1117,7 @@
       <button class="close-btn" id="fcClose" title="Exit Focus (Esc)">×</button>
     </div>
     <div class="focus-grid">
-      <div class="focus-stat"><div class="focus-stat-k">Atomic Mass</div><div class="focus-stat-v" id="fcMass">1.008 u</div></div>
+      <div class="focus-stat"><div class="focus-stat-k">Atomic Weight</div><div class="focus-stat-v" id="fcMass">1.008</div></div>
       <div class="focus-stat"><div class="focus-stat-k">Melt Point</div><div class="focus-stat-v" id="fcMelt">-259.2 °C</div></div>
       <div class="focus-stat"><div class="focus-stat-k">Polarity</div><div class="focus-stat-v" id="fcPol">0 Neutral</div></div>
     </div>
@@ -1146,12 +1146,13 @@
     </div>
   </header>
 
-  <!-- Corner Empirical Telemetry (Living Biomorphic Container) -->
+  <!-- Illustrative model readout (not measured telemetry) -->
   <div class="telemetry-corner" id="telemetryPod">
+    <div><strong>ILLUSTRATIVE MODEL VALUES</strong></div>
     <div>OUTER SPHERE T1 <strong class="hot" id="hudHot">+767.6°C</strong></div>
     <div>VACUUM EXIT T3 <strong class="cold" id="hudCold">-86.3°C</strong></div>
     <div>PLASMOID EVO <strong class="gold" id="hudEvo">68.0 μm</strong></div>
-    <div>OUTPUT <strong id="hudKw">10.20 kWh</strong> · FLOW <strong class="gold" id="hudFlow">1.00×</strong> · <strong id="hudFps">60</strong> FPS</div>
+    <div>MODEL OUTPUT <strong id="hudKw">10.20 kWh</strong> · FLOW <strong class="gold" id="hudFlow">1.00×</strong> · <strong id="hudFps">60</strong> FPS</div>
   </div>
 
   <!-- Top-Right Editorial Actions -->
@@ -1273,6 +1274,7 @@
       <button class="dtab" data-tab="engine">Engine Specs</button>
     </div>
     <div class="drawer-body">
+      <div class="prose-card">Attributed, unverified models and illustrative values; not scientific consensus or live experimental measurements.</div>
       <div class="tab-pane active" id="pane-element">
         <div>
           <input type="text" class="search-input" id="elSearch" placeholder="Any element: gold, Au or 79" autocomplete="off" />
@@ -1291,7 +1293,7 @@
           </div>
         </div>
         <div class="kv-grid">
-          <div class="kv-box"><div class="kv-k">Atomic Mass</div><div class="kv-v" id="elMass">1.008 u</div></div>
+          <div class="kv-box"><div class="kv-k" id="elMassLabel">Atomic Weight</div><div class="kv-v" id="elMass">1.008</div></div>
           <div class="kv-box"><div class="kv-k">Melting Point</div><div class="kv-v" id="elMelt">-259.20 °C</div></div>
           <div class="kv-box"><div class="kv-k">Polarity / Tone</div><div class="kv-v" id="elPol">0 / Neutral</div></div>
           <div class="kv-box"><div class="kv-k">Harmonic Class</div><div class="kv-v" id="elClass">PROTIUM CORE</div></div>
@@ -1329,7 +1331,7 @@
 
       <div class="tab-pane" id="pane-theorem">
         <div>
-          <div class="sec-label" style="margin-bottom:8px;">Empirical Test Bench (Jan Tue 31, 2017 · Plates 10–11)</div>
+          <div class="sec-label" style="margin-bottom:8px;">Reported Test Bench (31 Jan 2017 · Plates 10–11)</div>
           <div class="formula-table">
             <div class="f-row"><span>Test Generator</span><span>380 cc · 5.5 kW (7.5 hp)</span></div>
             <div class="f-row"><span>Engine Speed</span><span>4,000 rpm (2,000 insp/min)</span></div>
@@ -1339,7 +1341,7 @@
             <div class="f-row highlight"><span>T1 Max Outer Sphere (x)</span><span>+767.6 °C</span></div>
             <div class="f-row"><span>Exhaust Input (y)</span><span>+241.0 °C (ΔT = 526°C / 800 K)</span></div>
             <div class="f-row highlight"><span>T3 Min Plasmoid Exit</span><span>-86.3 °C (Vacuum)</span></div>
-            <div class="f-row highlight"><span>Empirical Output (A×B×800K)</span><span>10.198 kWh (14 hp · ~2×)</span></div>
+            <div class="f-row highlight"><span>Reported Output (A×B×800K)</span><span>10.198 kWh (14 hp · ~2×)</span></div>
             <div class="f-row highlight"><span>304 SS Melt Limit (1,726 K)</span><span>22.000 kWh (30 hp · ~4×)</span></div>
           </div>
         </div>
@@ -1367,7 +1369,7 @@
           <div class="sec-label" style="margin-bottom:8px;">3-Stage H₂O → HHO → H₂O Phase Cycle (Plate 3)</div>
           <div class="stage-list">
             <div class="stage-item">
-              <div class="stage-head">01 · Liquid Disassociation</div>
+              <div class="stage-head">01 · Liquid Dissociation</div>
               <div class="stage-desc">Water vapour, plasmoids, Iron (Fe), Chrome (Cr), Platinum (Pt), shockwave, exhaust pulse, and vacuum plasma spark dissociate liquid H₂O.</div>
             </div>
             <div class="stage-item">
@@ -4100,6 +4102,12 @@
 
     const focusCard = document.getElementById('focusCard');
 
+    // CIAAW: these elements have no standard atomic weight. Integer entries
+    // represent an isotope mass number (not atomic mass in unified atomic mass units).
+    const hasIsotopeMassNumber = (z) => z === 43 || z === 61 || (z >= 84 && z <= 89) || z >= 93;
+    const elementMassLabel = (z) => hasIsotopeMassNumber(z) ? 'Isotope Mass No.' : 'Atomic Weight';
+    const elementMassText = (z, mass) => hasIsotopeMassNumber(z) ? `[${mass}]` : String(mass);
+
     function populateFocusCard(el) {
       const [z, sym, name, mass, melt, oct, secIdx, cat, note] = el;
       const sec = secIdx >= 0 ? (MID_TONES[el[9]] || SECTORS[secIdx]) : { val: 'CORE', cls: 'PROTIUM CORE', pol: '0 / Neutral', hex: '#FFD650', angleDeg: 0 };
@@ -4113,11 +4121,11 @@
         : `Z=${z} · OCTAVE ${oct} · ${sec.val} ${sec.cls}` + (unifiedActive ? (el[9] ? '' : ' TONE') : ` · ${sec.angleDeg}°`);
       const statKeys = focusCard.querySelectorAll('.focus-stat-k');
       if (statKeys.length >= 3) {
-        statKeys[0].textContent = 'Atomic Mass';
+        statKeys[0].textContent = elementMassLabel(z);
         statKeys[1].textContent = 'Melt Point';
         statKeys[2].textContent = 'Polarity';
       }
-      document.getElementById('fcMass').textContent = `${mass} u`;
+      document.getElementById('fcMass').textContent = elementMassText(z, mass);
       document.getElementById('fcMelt').textContent = melt === null ? 'Unknown' : `${melt.toFixed(1)} °C`;
       document.getElementById('fcPol').textContent = sec.pol;
       document.getElementById('fcNote').textContent = note;
@@ -4441,7 +4449,8 @@
       document.getElementById('elCoord').textContent = oct === 0
         ? 'OCTAVE 0 · CENTER SINGULARITY'
         : (unifiedActive ? `OCTAVE ${oct} · ${sec.val} ${el[9] ? 'MID-TONE' : 'TONE'}` : `OCTAVE ${oct} · ${sec.angleDeg}° MERIDIAN (${sec.val})`);
-      document.getElementById('elMass').textContent = `${mass} u`;
+      document.getElementById('elMassLabel').textContent = elementMassLabel(z);
+      document.getElementById('elMass').textContent = elementMassText(z, mass);
       document.getElementById('elMelt').textContent = melt === null ? 'Unknown' : `${melt.toFixed(2)} °C`;
       document.getElementById('elPol').textContent = sec.pol;
       document.getElementById('elClass').textContent = sec.cls;
@@ -4773,7 +4782,7 @@
     // Built only when first opened, so Bendall's views carry no extra load.
     // =========================================================================
     const UNIFIED_SCALE = 3.3;
-    const UNIFIED_DATA = `H Hydrogen 1.008 -259.2|He Helium 4.0026 -272.2|Li Lithium 6.94 180.5|Be Beryllium 9.0122 1287|B Boron 10.81 2076|C Carbon 12.011 3550|N Nitrogen 14.007 -210|O Oxygen 15.999 -218.79|F Fluorine 18.998 -219.67|Ne Neon 20.180 -248.59|Na Sodium 22.990 97.79|Mg Magnesium 24.305 650|Al Aluminum 26.982 660.32|Si Silicon 28.085 1414|P Phosphorus 30.974 44.15|S Sulfur 32.06 115.21|Cl Chlorine 35.45 -101.5|Ar Argon 39.948 -189.4|K Potassium 39.098 63.5|Ca Calcium 40.078 842|Sc Scandium 44.956 1541|Ti Titanium 47.867 1668|V Vanadium 50.942 1910|Cr Chromium 51.996 1907|Mn Manganese 54.938 1246|Fe Iron 55.845 1538|Co Cobalt 58.933 1495|Ni Nickel 58.693 1455|Cu Copper 63.546 1084.62|Zn Zinc 65.38 419.53|Ga Gallium 69.723 29.76|Ge Germanium 72.630 938.25|As Arsenic 74.922 817|Se Selenium 78.971 221|Br Bromine 79.904 -7.2|Kr Krypton 83.798 -157.37|Rb Rubidium 85.468 39.3|Sr Strontium 87.62 777|Y Yttrium 88.906 1526|Zr Zirconium 91.224 1855|Nb Niobium 92.906 2477|Mo Molybdenum 95.95 2623|Tc Technetium 98 2157|Ru Ruthenium 101.07 2334|Rh Rhodium 102.91 1964|Pd Palladium 106.42 1554.9|Ag Silver 107.87 961.78|Cd Cadmium 112.41 321.07|In Indium 114.82 156.6|Sn Tin 118.71 231.93|Sb Antimony 121.76 630.63|Te Tellurium 127.60 449.51|I Iodine 126.90 113.7|Xe Xenon 131.29 -111.75|Cs Cesium 132.91 28.5|Ba Barium 137.33 727|La Lanthanum 138.91 920|Ce Cerium 140.12 799|Pr Praseodymium 140.91 931|Nd Neodymium 144.24 1016|Pm Promethium 145 1042|Sm Samarium 150.36 1072|Eu Europium 151.96 822|Gd Gadolinium 157.25 1313|Tb Terbium 158.93 1359|Dy Dysprosium 162.50 1412|Ho Holmium 164.93 1472|Er Erbium 167.26 1529|Tm Thulium 168.93 1545|Yb Ytterbium 173.05 824|Lu Lutetium 174.97 1652|Hf Hafnium 178.49 2233|Ta Tantalum 180.95 3017|W Tungsten 183.84 3422|Re Rhenium 186.21 3186|Os Osmium 190.23 3033|Ir Iridium 192.22 2446|Pt Platinum 195.08 1768.3|Au Gold 196.97 1064.18|Hg Mercury 200.59 -38.83|Tl Thallium 204.38 304|Pb Lead 207.2 327.46|Bi Bismuth 208.98 271.4|Po Polonium 209 254|At Astatine 210 302|Rn Radon 222 -71|Fr Francium 223 27|Ra Radium 226 700|Ac Actinium 227 1050|Th Thorium 232.04 1750|Pa Protactinium 231.04 1572|U Uranium 238.03 1132.2|Np Neptunium 237 644|Pu Plutonium 244 640|Am Americium 243 1176|Cm Curium 247 1345|Bk Berkelium 247 986|Cf Californium 251 900|Es Einsteinium 252 860|Fm Fermium 257 1527|Md Mendelevium 258 827|No Nobelium 259 827|Lr Lawrencium 266 1627|Rf Rutherfordium 267 2100|Db Dubnium 268 -|Sg Seaborgium 269 -|Bh Bohrium 270 -|Hs Hassium 271 -|Mt Meitnerium 276 -|Ds Darmstadtium 281 -|Rg Roentgenium 282 -|Cn Copernicium 285 -|Nh Nihonium 286 -|Fl Flerovium 289 -|Mc Moscovium 286 -|Lv Livermorium 293 -|Ts Tennessine 294 -|Og Oganesson 295 -`
+    const UNIFIED_DATA = `H Hydrogen 1.008 -259.2|He Helium 4.0026 -272.2|Li Lithium 6.94 180.5|Be Beryllium 9.0122 1287|B Boron 10.81 2076|C Carbon 12.011 3550|N Nitrogen 14.007 -210|O Oxygen 15.999 -218.79|F Fluorine 18.998 -219.67|Ne Neon 20.180 -248.59|Na Sodium 22.990 97.79|Mg Magnesium 24.305 650|Al Aluminum 26.982 660.32|Si Silicon 28.085 1414|P Phosphorus 30.974 44.15|S Sulfur 32.06 115.21|Cl Chlorine 35.45 -101.5|Ar Argon 39.948 -189.4|K Potassium 39.098 63.5|Ca Calcium 40.078 842|Sc Scandium 44.956 1541|Ti Titanium 47.867 1668|V Vanadium 50.942 1910|Cr Chromium 51.996 1907|Mn Manganese 54.938 1246|Fe Iron 55.845 1538|Co Cobalt 58.933 1495|Ni Nickel 58.693 1455|Cu Copper 63.546 1084.62|Zn Zinc 65.38 419.53|Ga Gallium 69.723 29.76|Ge Germanium 72.630 938.25|As Arsenic 74.922 817|Se Selenium 78.971 221|Br Bromine 79.904 -7.2|Kr Krypton 83.798 -157.37|Rb Rubidium 85.468 39.3|Sr Strontium 87.62 777|Y Yttrium 88.906 1526|Zr Zirconium 91.224 1855|Nb Niobium 92.906 2477|Mo Molybdenum 95.95 2623|Tc Technetium 98 2157|Ru Ruthenium 101.07 2334|Rh Rhodium 102.91 1964|Pd Palladium 106.42 1554.9|Ag Silver 107.87 961.78|Cd Cadmium 112.41 321.07|In Indium 114.82 156.6|Sn Tin 118.71 231.93|Sb Antimony 121.76 630.63|Te Tellurium 127.60 449.51|I Iodine 126.90 113.7|Xe Xenon 131.29 -111.75|Cs Cesium 132.91 28.5|Ba Barium 137.33 727|La Lanthanum 138.91 920|Ce Cerium 140.12 799|Pr Praseodymium 140.91 931|Nd Neodymium 144.24 1016|Pm Promethium 145 1042|Sm Samarium 150.36 1072|Eu Europium 151.96 822|Gd Gadolinium 157.25 1313|Tb Terbium 158.93 1359|Dy Dysprosium 162.50 1412|Ho Holmium 164.93 1472|Er Erbium 167.26 1529|Tm Thulium 168.93 1545|Yb Ytterbium 173.05 824|Lu Lutetium 174.97 1652|Hf Hafnium 178.49 2233|Ta Tantalum 180.95 3017|W Tungsten 183.84 3422|Re Rhenium 186.21 3186|Os Osmium 190.23 3033|Ir Iridium 192.22 2446|Pt Platinum 195.08 1768.3|Au Gold 196.97 1064.18|Hg Mercury 200.59 -38.83|Tl Thallium 204.38 304|Pb Lead 207.2 327.46|Bi Bismuth 208.98 271.4|Po Polonium 209 254|At Astatine 210 302|Rn Radon 222 -71|Fr Francium 223 27|Ra Radium 226 700|Ac Actinium 227 1050|Th Thorium 232.04 1750|Pa Protactinium 231.04 1572|U Uranium 238.03 1132.2|Np Neptunium 237 644|Pu Plutonium 244 640|Am Americium 243 1176|Cm Curium 247 1345|Bk Berkelium 247 986|Cf Californium 251 900|Es Einsteinium 252 860|Fm Fermium 257 1527|Md Mendelevium 258 827|No Nobelium 259 827|Lr Lawrencium 266 1627|Rf Rutherfordium 267 2100|Db Dubnium 268 -|Sg Seaborgium 269 -|Bh Bohrium 270 -|Hs Hassium 271 -|Mt Meitnerium 276 -|Ds Darmstadtium 282 -|Rg Roentgenium 282 -|Cn Copernicium 286 -|Nh Nihonium 286 -|Fl Flerovium 291 -|Mc Moscovium 286 -|Lv Livermorium 293 -|Ts Tennessine 294 -|Og Oganesson 295 -`
       .split('|').map((row, i) => {
         const [sym, name, mass, melt] = row.split(' ');
         return { z: i + 1, sym, name, mass: Number(mass), melt: melt === '-' ? null : Number(melt) };
@@ -4824,7 +4833,7 @@
       const russell = z === 118
         ? 'closes the spiral on the inert line, Russell’s still point.'
         : `mirrors ${UNIFIED_DATA[(z <= 114 ? 208 - z : 204 - z) - 1].name} across the ±4 crest, Russell’s tonal-mate rule.`;
-      return `MEASURED: first made ${found}. Longest-lived isotope ${isotope}. Lighter column-mate: ${mate}. `
+      return `MEASURED: first made ${found}. Representative long-lived isotope (CIAAW 2026): ${isotope}. Lighter column-mate: ${mate}. `
         + `SCIENCE: predicted outer electrons ${outer}. ${chemistry} `
         + `MODEL EXTRAPOLATION (not written by either author): ${z >= 115 && z <= 117 ? `fills Bendall’s ${'XYZ'[z - 115]} position and ` : ''}${russell}`;
     }

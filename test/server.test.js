@@ -92,3 +92,33 @@ test('rejects unsupported methods', async () => {
   assert.equal(response.status, 405);
   assert.equal(response.headers.allow, 'GET, HEAD');
 });
+
+
+test('serves every runtime asset and selected public docs', async () => {
+  const assets = ['favicon.svg', 'og-preview.jpg', 'robots.txt', 'assets/three.min.js',
+    'assets/fonts.css', ...Array.from({ length: 8 }, (_, i) => `assets/fonts/font_${i}.ttf`),
+    'assets/kloofendal_48d_partly_cloudy_puresky_4k.webp',
+    'assets/kloofendal_48d_partly_cloudy_puresky_8k.webp',
+    'docs/media/screenshots/11-unified-118.png', 'docs/media/gifs/01-visual-tour.gif'];
+  for (const asset of assets) {
+    const response = await request('/' + asset, 'HEAD');
+    assert.equal(response.status, 200, asset);
+    assert.ok(Number(response.headers['content-length']) > 0, asset);
+  }
+});
+
+test('rejects checkout metadata, source and untracked config inside allowed folders', async () => {
+  const root = path.resolve(__dirname, '..');
+  const probe = path.join(root, 'assets', `private-test-${process.pid}.txt`);
+  await fs.writeFile(probe, 'must-not-leak', { flag: 'wx' });
+  try {
+    for (const url of ['/.git/HEAD', '/%2egit/config', '/server.js', '/test/server.test.js', '/.env',
+      '/assets/' + path.basename(probe)]) {
+      const response = await request(url);
+      assert.equal(response.status, 404, url);
+      assert.doesNotMatch(response.body, /must-not-leak/);
+    }
+  } finally {
+    await fs.unlink(probe);
+  }
+});
